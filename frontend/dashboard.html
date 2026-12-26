@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101b35">
+    <title>Dashboard | ClientTrack</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="/js/api.js" defer></script>
+    <script src="/js/app.js" defer></script>
+    <script src="/js/dashboard.js" defer></script>
+  </head>
+  <body class="app-page">
+    <div class="app-layout">
+      <aside class="sidebar" id="app-sidebar">
+        <a class="brand brand-on-dark sidebar-brand" href="/dashboard.html">
+          <span class="brand-symbol" aria-hidden="true">C</span>
+          <span>ClientTrack</span>
+        </a>
+        <div class="sidebar-label">WORKSPACE</div>
+        <nav class="primary-nav" aria-label="Main navigation">
+          <a class="nav-link active" href="/dashboard.html" aria-current="page">
+            <span class="nav-icon" aria-hidden="true">◫</span><span>Overview</span>
+          </a>
+          <a class="nav-link" href="/customers.html">
+            <span class="nav-icon" aria-hidden="true">◉</span><span>Customers</span>
+          </a>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="employee-card">
+            <span class="employee-avatar" id="employee-avatar">E</span>
+            <span class="employee-meta">
+              <strong id="employee-name">Employee</strong>
+              <small>ClientTrack team</small>
+            </span>
+          </div>
+          <button id="logout-button" class="logout-button" type="button">
+            <span aria-hidden="true">↪</span><span>Sign out</span>
+          </button>
+        </div>
+      </aside>
+
+      <div class="main-area">
+        <header class="mobile-header">
+          <button class="menu-button" id="menu-button" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
+          <a class="brand" href="/dashboard.html">
+            <span class="brand-symbol" aria-hidden="true">C</span><span>ClientTrack</span>
+          </a>
+          <span class="mobile-avatar" id="mobile-avatar">E</span>
+        </header>
+
+        <main class="page-content">
+          <div class="mobile-scrim" id="mobile-scrim"></div>
+          <p id="app-message" class="inline-message app-message" role="alert" hidden></p>
+
+          <header class="page-heading">
+            <div>
+              <p class="eyebrow">OVERVIEW</p>
+              <h1>Good to see you, <span id="welcome-name">there</span></h1>
+              <p class="muted-copy">Here’s what’s happening with your customer pipeline.</p>
+            </div>
+            <button id="refresh-dashboard" class="button button-secondary" type="button">
+              <span aria-hidden="true">↻</span> Refresh
+            </button>
+          </header>
+
+          <section id="stats-grid" class="stats-grid" aria-label="Customer and lead statistics" aria-live="polite">
+            <div class="loading-panel">Loading customer insights…</div>
+          </section>
+
+          <section class="dashboard-grid">
+            <article class="surface-panel recent-customers-panel">
+              <header class="panel-heading">
+                <div>
+                  <p class="eyebrow">YOUR PIPELINE</p>
+                  <h2>Recently added customers</h2>
+                </div>
+                <a class="text-link" href="/customers.html">View all <span aria-hidden="true">→</span></a>
+              </header>
+              <div id="recent-customers" class="recent-list" aria-live="polite">
+                <div class="loading-panel">Loading recent customers…</div>
+              </div>
+            </article>
+
+            <article class="surface-panel recent-followups-panel">
+              <header class="panel-heading">
+                <div>
+                  <p class="eyebrow">STAY IN TOUCH</p>
+                  <h2>Recent follow-ups</h2>
+                </div>
+                <span class="panel-count" id="followup-count">0</span>
+              </header>
+              <div id="recent-followups" class="followup-list" aria-live="polite">
+                <div class="loading-panel">Loading follow-ups…</div>
+              </div>
+            </article>
+          </section>
+          <footer class="page-footer">ClientTrack <span aria-hidden="true">·</span> Customer relationships, thoughtfully managed</footer>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>

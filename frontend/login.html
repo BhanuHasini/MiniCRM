@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101b35">
+    <title>Sign in | ClientTrack</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="/js/api.js" defer></script>
+    <script src="/js/login.js" defer></script>
+  </head>
+  <body class="login-page">
+    <main class="login-layout">
+      <section class="login-story">
+        <a class="brand brand-on-dark" href="/login.html">
+          <span class="brand-symbol" aria-hidden="true">C</span>
+          <span>ClientTrack</span>
+        </a>
+        <div class="story-copy">
+          <span class="story-kicker">CUSTOMER RELATIONSHIPS, MADE CLEAR</span>
+          <h1>Build better<br>customer connections.</h1>
+          <p>Keep every conversation, opportunity, and follow-up moving forward.</p>
+        </div>
+        <div class="story-foot">
+          <span class="story-orbit orbit-one"></span>
+          <span class="story-orbit orbit-two"></span>
+          <span class="story-orbit orbit-three"></span>
+          <span class="story-foot-label">One thoughtful follow-up at a time.</span>
+        </div>
+      </section>
+
+      <section class="login-panel">
+        <div class="login-form-wrap">
+          <div class="mobile-login-brand">
+            <span class="brand-symbol" aria-hidden="true">C</span>
+            <span>ClientTrack</span>
+          </div>
+          <p class="eyebrow">EMPLOYEE WORKSPACE</p>
+          <h2>Welcome back</h2>
+          <p class="muted-copy">Sign in with your employee account to continue.</p>
+
+          <p id="login-message" class="inline-message" role="alert" hidden></p>
+          <form id="login-form" class="login-form">
+            <label for="email">Work email</label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              autocomplete="username"
+              placeholder="you@company.com"
+              required
+            >
+
+            <div class="label-row">
+              <label for="password">Password</label>
+            </div>
+            <input
+              id="password"
+              name="password"
+              type="password"
+              autocomplete="current-password"
+              placeholder="Enter your password"
+              required
+            >
+
+            <button id="login-button" class="button button-primary login-submit" type="submit">
+              <span>Sign in to ClientTrack</span>
+              <span class="button-arrow" aria-hidden="true">→</span>
+            </button>
+          </form>
+          <div class="login-security">
+            <span class="security-dot" aria-hidden="true"></span>
+            <span>Secure employee access</span>
+          </div>
+          <p class="login-copyright">© <span id="current-year"></span> ClientTrack CRM</p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

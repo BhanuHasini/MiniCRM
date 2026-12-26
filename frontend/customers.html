@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101b35">
+    <title>Customers | ClientTrack</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="/js/api.js" defer></script>
+    <script src="/js/app.js" defer></script>
+    <script src="/js/customers.js" defer></script>
+  </head>
+  <body class="app-page">
+    <div class="app-layout">
+      <aside class="sidebar" id="app-sidebar">
+        <a class="brand brand-on-dark sidebar-brand" href="/dashboard.html">
+          <span class="brand-symbol" aria-hidden="true">C</span>
+          <span>ClientTrack</span>
+        </a>
+        <div class="sidebar-label">WORKSPACE</div>
+        <nav class="primary-nav" aria-label="Main navigation">
+          <a class="nav-link" href="/dashboard.html">
+            <span class="nav-icon" aria-hidden="true">◫</span><span>Overview</span>
+          </a>
+          <a class="nav-link active" href="/customers.html" aria-current="page">
+            <span class="nav-icon" aria-hidden="true">◉</span><span>Customers</span>
+          </a>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="employee-card">
+            <span class="employee-avatar" id="employee-avatar">E</span>
+            <span class="employee-meta">
+              <strong id="employee-name">Employee</strong>
+              <small>ClientTrack team</small>
+            </span>
+          </div>
+          <button id="logout-button" class="logout-button" type="button">
+            <span aria-hidden="true">↪</span><span>Sign out</span>
+          </button>
+        </div>
+      </aside>
+
+      <div class="main-area">
+        <header class="mobile-header">
+          <button class="menu-button" id="menu-button" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
+          <a class="brand" href="/dashboard.html">
+            <span class="brand-symbol" aria-hidden="true">C</span><span>ClientTrack</span>
+          </a>
+          <span class="mobile-avatar" id="mobile-avatar">E</span>
+        </header>
+
+        <main class="page-content">
+          <div class="mobile-scrim" id="mobile-scrim"></div>
+          <p id="app-message" class="inline-message app-message" role="alert" hidden></p>
+
+          <header class="page-heading customers-heading">
+            <div>
+              <p class="eyebrow">RELATIONSHIP MANAGEMENT</p>
+              <h1>Customers</h1>
+              <p class="muted-copy">Keep every lead organized and every next step in view.</p>
+            </div>
+            <button id="add-customer-button" class="button button-primary" type="button">
+              <span aria-hidden="true">＋</span> Add customer
+            </button>
+          </header>
+
+          <section class="customer-workspace surface-panel">
+            <div class="table-toolbar">
+              <div class="search-control">
+                <span class="search-icon" aria-hidden="true">⌕</span>
+                <label class="visually-hidden" for="customer-search">Search customers</label>
+                <input id="customer-search" type="search" placeholder="Search name, email, or company" autocomplete="off">
+                <span class="search-shortcut" aria-hidden="true">⌘ K</span>
+              </div>
+              <div class="filter-control">
+                <label class="visually-hidden" for="status-filter">Filter by status</label>
+                <select id="status-filter">
+                  <option value="">All statuses</option>
+                  <option value="New">New</option>
+                  <option value="Contacted">Contacted</option>
+                  <option value="Converted">Converted</option>
+                  <option value="Lost">Lost</option>
+                </select>
+              </div>
+              <button id="clear-filters" class="button button-plain" type="button" hidden>Clear filters</button>
+            </div>
+            <div class="table-summary">
+              <span id="customer-count">Loading customers…</span>
+              <span class="table-summary-note">Updated from your workspace</span>
+            </div>
+            <div class="table-scroll">
+              <table class="customer-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Customer</th>
+                    <th scope="col">Company</th>
+                    <th scope="col">Interested service</th>
+                    <th scope="col">Lead status</th>
+                    <th scope="col">Added</th>
+                    <th scope="col"><span class="visually-hidden">Actions</span></th>
+                  </tr>
+                </thead>
+                <tbody id="customer-table-body">
+                  <tr><td colspan="6" class="table-state">Loading customers…</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <nav class="table-pagination" aria-label="Customer pages">
+              <button id="previous-page" class="button button-secondary button-small" type="button" disabled>Previous</button>
+              <span id="customer-page" aria-live="polite">Page 1 of 1</span>
+              <button id="next-page" class="button button-secondary button-small" type="button" disabled>Next</button>
+            </nav>
+          </section>
+          <footer class="page-footer">ClientTrack <span aria-hidden="true">·</span> Customer relationships, thoughtfully managed</footer>
+        </main>
+      </div>
+    </div>
+
+    <dialog id="customer-dialog" class="modal-dialog">
+      <form id="customer-form" class="modal-card">
+        <header class="modal-heading">
+          <div>
+            <p class="eyebrow">CUSTOMER RECORD</p>
+            <h2 id="customer-dialog-title">Add customer</h2>
+          </div>
+          <button class="icon-button" type="button" data-close-dialog aria-label="Close">×</button>
+        </header>
+        <input id="customer-id" name="id" type="hidden">
+        <div class="form-grid">
+          <div class="form-field full-field">
+            <label for="customer-name">Full name <span class="required-mark">*</span></label>
+            <input id="customer-name" name="name" maxlength="120" autocomplete="name" required>
+          </div>
+          <div class="form-field">
+            <label for="customer-email">Email <span class="required-mark">*</span></label>
+            <input id="customer-email" name="email" type="email" maxlength="254" autocomplete="email" required>
+          </div>
+          <div class="form-field">
+            <label for="customer-phone">Phone number <span class="required-mark">*</span></label>
+            <input id="customer-phone" name="phone" type="tel" maxlength="30" autocomplete="tel" required>
+          </div>
+          <div class="form-field">
+            <label for="customer-company">Company</label>
+            <input id="customer-company" name="company" maxlength="120" autocomplete="organization">
+          </div>
+          <div class="form-field">
+            <label for="customer-service">Interested service</label>
+            <input id="customer-service" name="service" maxlength="120">
+          </div>
+          <div class="form-field full-field">
+            <label for="customer-status">Lead status</label>
+            <select id="customer-status" name="status">
+              <option value="New">New</option>
+              <option value="Contacted">Contacted</option>
+              <option value="Converted">Converted</option>
+              <option value="Lost">Lost</option>
+            </select>
+          </div>
+        </div>
+        <p id="customer-form-error" class="inline-message" role="alert" hidden></p>
+        <footer class="modal-actions">
+          <button class="button button-secondary" type="button" data-close-dialog>Cancel</button>
+          <button id="save-customer-button" class="button button-primary" type="submit">Save customer</button>
+        </footer>
+      </form>
+    </dialog>
+
+    <dialog id="details-dialog" class="modal-dialog">
+      <section class="modal-card details-card">
+        <header class="modal-heading">
+          <div>
+            <p class="eyebrow">CUSTOMER DETAILS</p>
+            <h2 id="detail-name">Customer</h2>
+          </div>
+          <button class="icon-button" type="button" data-close-dialog aria-label="Close">×</button>
+        </header>
+        <div class="detail-status-row">
+          <span class="detail-label">Lead status</span>
+          <label class="visually-hidden" for="detail-status">Update lead status</label>
+          <select id="detail-status" class="status-select">
+            <option value="New">New</option>
+            <option value="Contacted">Contacted</option>
+            <option value="Converted">Converted</option>
+            <option value="Lost">Lost</option>
+          </select>
+        </div>
+        <dl class="detail-grid">
+          <div><dt>Email</dt><dd id="detail-email"></dd></div>
+          <div><dt>Phone</dt><dd id="detail-phone"></dd></div>
+          <div><dt>Company</dt><dd id="detail-company"></dd></div>
+          <div><dt>Interested service</dt><dd id="detail-service"></dd></div>
+          <div><dt>Added</dt><dd id="detail-created"></dd></div>
+        </dl>
+        <section class="notes-section">
+          <header class="notes-heading">
+            <div><p class="eyebrow">CONVERSATION HISTORY</p><h3>Follow-up notes</h3></div>
+            <button id="add-note-button" class="button button-secondary button-small" type="button"><span aria-hidden="true">＋</span> Add note</button>
+          </header>
+          <div id="notes-list" class="notes-list" aria-live="polite"></div>
+        </section>
+        <p id="details-error" class="inline-message" role="alert" hidden></p>
+      </section>
+    </dialog>
+
+    <dialog id="note-dialog" class="modal-dialog">
+      <form id="note-form" class="modal-card note-form-card">
+        <header class="modal-heading">
+          <div>
+            <p class="eyebrow">CONVERSATION HISTORY</p>
+            <h2 id="note-dialog-title">Add follow-up note</h2>
+          </div>
+          <button class="icon-button" type="button" data-close-dialog aria-label="Close">×</button>
+        </header>
+        <div class="form-field">
+          <label for="note-description">Note <span class="required-mark">*</span></label>
+          <textarea id="note-description" name="description" rows="4" maxlength="2000" placeholder="What did you discuss?" required></textarea>
+        </div>
+        <div class="form-field">
+          <label for="note-follow-up-date">Next follow-up date <span class="optional-label">Optional</span></label>
+          <input id="note-follow-up-date" name="followUpDate" type="date">
+        </div>
+        <p id="note-form-error" class="inline-message" role="alert" hidden></p>
+        <footer class="modal-actions">
+          <button class="button button-secondary" type="button" data-close-dialog>Cancel</button>
+          <button id="save-note-button" class="button button-primary" type="submit">Save note</button>
+        </footer>
+      </form>
+    </dialog>
+  </body>
+</html>
